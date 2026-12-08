@@ -3,6 +3,17 @@
 HINLINK H29K（RK3528）的 ImmortalWrt 云编译仓库。
 上游 ImmortalWrt **没有**这台机器的支持，本仓库通过 `scripts/diy-part1.sh` 在编译前把设备树、设备定义、u-boot 配置和 AIC8800 驱动注入源码树。
 
+## 固件下载
+
+编译好的镜像在 Releases：<https://github.com/GEEKLZK/immortalwrt-h29k/releases/tag/h29k-2026.12.08>
+
+- `immortalwrt-rockchip-armv8-hinlink_h29k-squashfs-sysupgrade.img.gz` —— 推荐（squashfs，可恢复出厂）
+- `immortalwrt-rockchip-armv8-hinlink_h29k-ext4-sysupgrade.img.gz` —— ext4 可写根
+- `sha256sums.txt`
+
+两个都是**完整启动盘镜像**（idbloader/SPL + U-Boot + boot + rootfs），`rkdeveloptool wl 0` 整盘写入即可。
+内核 6.18.66 / musl / gcc 15.3，已内置 `kmod-aic8800-sdio`、`aic8800-sdio-firmware`、`wpad-openssl`、`luci-ssl-openssl`、`dnsmasq-full`、`kmod-usb-net-qmi-wwan`、`kmod-usb-serial-option`、`block-mount`、`kmod-fs-f2fs`。
+
 ## 硬件（实测 + 厂商 DTB）
 
 | 项目 | 规格 |
