@@ -125,8 +125,17 @@ jobs:
           mkdir -p "$REPO/build-log"
           {
             echo "# 构建失败日志（run ${{ github.run_number }}，${{ github.sha }}）"
+            echo
+            echo "## 错误摘要（过滤后的关键行）"
             echo '```'
-            tail -n 400 openwrt/build.log 2>/dev/null || echo "no build.log"
+            grep -nE "(error:|Error [0-9]|ERROR:|failed to build|\*\*\* \[|Hash mismatch|undefined reference|No rule to make target)" openwrt/build.log 2>/dev/null \
+              | grep -vE "modules.builtin|cp -fpR|/dl/|is built-in|ERROR: module" \
+              | tail -n 120 || echo "无匹配"
+            echo '```'
+            echo
+            echo "## 日志尾部 200 行"
+            echo '```'
+            tail -n 200 openwrt/build.log 2>/dev/null || echo "no build.log"
             echo '```'
           } > "$REPO/build-log/last-fail.md"
           cd "$REPO"
