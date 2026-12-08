@@ -18,8 +18,6 @@ fi
 
 echo "==> 追加常用选项"
 cat >> .config <<'EOF'
-CONFIG_PACKAGE_luci=y
-CONFIG_PACKAGE_luci-ssl=y
 CONFIG_PACKAGE_luci-ssl-openssl=y
 CONFIG_PACKAGE_luci-app-firewall=y
 CONFIG_PACKAGE_luci-app-opkg=y
