@@ -1,0 +1,25 @@
+#!/bin/sh
+# HINLINK H29K 首次启动初始化（只执行一次）
+# 1) hostname  2) LAN 网段 192.168.21.0/24  3) 5G 模组自动建 WAN
+# root 密码已在 files/etc/shadow 预置（root / password）
+
+chmod 600 /etc/shadow 2>/dev/null
+chown 0:0 /etc/shadow 2>/dev/null
+
+uci -q set system.@system[0].hostname='H29K'
+
+uci -q set network.lan.ipaddr='192.168.21.1'
+uci -q set network.lan.netmask='255.255.255.0'
+uci -q commit network
+uci -q commit system
+
+# 5G 模组（Quectel RM500U 以 usb0 出现）自动建 WAN
+if [ -e /sys/class/net/usb0 ] && [ -z "$(uci -q get network.wan)" ]; then
+	uci -q set network.wan=interface
+	uci -q set network.wan.device='usb0'
+	uci -q set network.wan.proto='dhcp'
+	uci -q commit network
+	/etc/init.d/network reload >/dev/null 2>&1
+fi
+
+exit 0
